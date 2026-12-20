@@ -21,7 +21,6 @@ rating_icon: "/assets/images/wm_can.png"
   {% include rating.html rating=2 %}
 </div>
 
-> this guide is somewhat incomplete and is currently being revised
 
 I first learned how to make my own YOLO model in order to create the sensor observation input for my visual localization project. This guide is split into two distinct parts: the first is gathering and labeling data and the second is how to train the model. For training the model, I'll cover how to make things work both locally (AMD dGPU) and using google colab.
 
@@ -30,12 +29,14 @@ I first learned how to make my own YOLO model in order to create the sensor obse
 ## Gathering & Labeling Images
 First step is figuring out what you want to detect in the first place. My example has to do with detecting objects for a specific robotics competition game. The objects I chose to label are shown below:
 
-> put image here of all objects that will be labeled
+<div align="center">
+  <img src="../assets/images/yolo/items.png" alt="Items that will be labeled" />
+</div>
 
 ### Labeling with Roboflow
 Im not going into too much detail since this is pretty simple to do, I recommend using Roboflow and reading their tutorials. They also have a python library which makes it super easy to download the annotated images to either a colab notebook or a local directory.
 
-Note that you do have to generate an API key in order to use the python package. Just go to roboflow settings and the option to generate one should be right there.
+Note that you do have to generate an API key in order to use their python library. Just go to roboflow settings and the option to generate one should be right there.
 
 <div align="center">
   <img src="../assets/images/yolo/labeled_rf.png" alt="labeling with roboflow" />
@@ -112,7 +113,7 @@ model.export(format='onnx')
 ```
 
 ### Locally (AMD)
-Getting things setup locally was a bit of a pain, mostly because of pytorch. AMD requires a specific version of torch, which depends on the version of ROCm installed which ultamately depends on which GPU you have. I have a framework 16 with the AMD Radeon 7700S, so I use ROCm 6.4. According to AMD's docs and the framework forum, the correct version of PyTorch is `2.9.1+rocm6.4`. Other dependencies include `ultralytics` and `roboflow`. 
+Getting things setup locally was a bit of a pain, mostly because of pytorch. AMD requires a specific version of torch, which depends on the version of ROCm installed which ultamately depends on which GPU you have. I have a Framework 16 with the AMD Radeon 7700S, so I use ROCm 6.4. According to AMD's docs and the Framework forum, the correct version of PyTorch is `2.9.1+rocm6.4`. Other dependencies include `ultralytics` and `roboflow`. 
 
 #### Confirmation
 Running this code snippet will show what devices are available and which version of PyTorch is installed.
@@ -129,10 +130,10 @@ if torch.cuda.is_available():
   print(f"GPU name: {torch.cuda.get_device_name(0)}")
   print(f"GPU memory: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB")
 ```
-Make sure your dGPU is detected before trying to train. your CPU/iGPU will not be happy if it defaults to that.
+Make sure your dGPU is detected before trying to train. Your CPU/iGPU will not be happy if it defaults to that.
 
 ### Google Colab
-If you either do not want to go through the setup process or do not have a dGPU, cloud computing is always an option. Google Colab is a pretty accessable way to run heavy workloads and all you need is a gmail/google drive account. Below is what my Google Colab notebook looks like for training a model.
+If you either do not want to go through the setup process or do not have a dGPU, cloud computing is always an option. Google Colab is a pretty accessable way to run heavy workloads and all you need is a gmail/Google Drive account. Below is what my Google Colab notebook looks like for training a YOLO model.
 
 <div align="center">
   <img src="../assets/images/yolo/colab.png" alt="Google Colab Notebook example" />
